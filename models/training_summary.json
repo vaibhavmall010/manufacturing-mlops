@@ -1,0 +1,37 @@
+[
+  {
+    "name": "random_forest",
+    "run_id": "57821fc505324c4b8db308b20ebd12de",
+    "cv_f1": 1.0,
+    "train_f1": 1.0,
+    "train_acc": 1.0,
+    "best_params": {
+      "model__max_depth": 8,
+      "model__min_samples_leaf": 1,
+      "model__n_estimators": 100
+    }
+  },
+  {
+    "name": "svm_rbf",
+    "run_id": "cb86adabb3f44991ac0f7d8e4d40b9e7",
+    "cv_f1": 1.0,
+    "train_f1": 1.0,
+    "train_acc": 1.0,
+    "best_params": {
+      "model__C": 1,
+      "model__gamma": "scale"
+    }
+  },
+  {
+    "name": "xgboost",
+    "run_id": "98517d53ea424b5abd9e9c265432141a",
+    "cv_f1": 0.9741310541310542,
+    "train_f1": 1.0,
+    "train_acc": 1.0,
+    "best_params": {
+      "model__learning_rate": 0.05,
+      "model__max_depth": 4,
+      "model__n_estimators": 100
+    }
+  }
+]

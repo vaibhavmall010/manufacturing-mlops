@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drift Report — 20260822_180147</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         margin: 2rem; color: #333; }
+  h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .meta { font-size: 13px; color: #666; margin-bottom: 1.5rem; }
+  .summary { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .kpi { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px;
+          padding: 0.75rem 1.25rem; min-width: 160px; }
+  .kpi-val { font-size: 1.6rem; font-weight: 600; }
+  .kpi-label { font-size: 12px; color: #666; }
+  .alert { padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 500;
+            margin-bottom: 1.5rem; background: #FCEBEB; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f0f0f0; padding: 0.5rem 0.75rem; text-align: left;
+        font-weight: 600; border-bottom: 2px solid #ccc; }
+  td { padding: 0.45rem 0.75rem; border-bottom: 1px solid #eee; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 0.75rem; }
+</style>
+</head>
+<body>
+<h1>MLOps Drift Monitoring Report</h1>
+<div class="meta">
+  Generated: 2026-08-22T16:01:47.662385Z &nbsp;|&nbsp;
+  Reference samples: 80 &nbsp;|&nbsp;
+  Current samples: 40 &nbsp;|&nbsp;
+  Report ID: 20260822_180147
+</div>
+
+<div class="summary">
+  <div class="kpi">
+    <div class="kpi-val">46/68</div>
+    <div class="kpi-label">Features drifted</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val">68%</div>
+    <div class="kpi-label">Drift rate</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val">11.972</div>
+    <div class="kpi-label">Max PSI</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val">18</div>
+    <div class="kpi-label">KS test failures</div>
+  </div>
+</div>
+
+<div class="alert">RETRAINING RECOMMENDED</div>
+
+<h2>Feature-level drift analysis</h2>
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Ref Mean</th>
+    <th>Cur Mean</th>
+    <th>Mean Shift</th>
+    <th>PSI</th>
+    <th>KS p-value</th>
+    <th>Status</th>
+  </tr>
+  
+        <tr style="background:#EAF3DE">
+          <td>spindle_load_mean</td>
+          <td>56.3568</td>
+          <td>56.3594</td>
+          <td>+0.0025</td>
+          <td>0.0</td>
+          <td>0.9472</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_std</td>
+          <td>1.734</td>
+          <td>1.7197</td>
+          <td>-0.0143</td>
+          <td>0.4826</td>
+          <td>0.5725</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>spindle_load_min</td>
+          <td>52.3234</td>
+          <td>52.372</td>
+          <td>+0.0486</td>
+          <td>0.0</td>
+          <td>0.9847</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>spindle_load_max</td>
+          <td>60.4254</td>
+          <td>60.3832</td>
+          <td>-0.0421</td>
+          <td>0.0</td>
+          <td>0.9847</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>spindle_load_rms</td>
+          <td>56.3837</td>
+          <td>56.3859</td>
+          <td>+0.0021</td>
+          <td>0.0</td>
+          <td>0.9472</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_kurt</td>
+          <td>-0.7649</td>
+          <td>-0.7762</td>
+          <td>-0.0113</td>
+          <td>0.8573</td>
+          <td>0.7874</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_skew</td>
+          <td>0.0061</td>
+          <td>-0.0046</td>
+          <td>-0.0107</td>
+          <td>0.4176</td>
+          <td>0.469</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_p2p</td>
+          <td>8.102</td>
+          <td>8.0113</td>
+          <td>-0.0907</td>
+          <td>0.276</td>
+          <td>0.9472</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>spindle_load_dom_freq</td>
+          <td>3.0</td>
+          <td>3.0</td>
+          <td>+0.0000</td>
+          <td>0.0</td>
+          <td>1.0</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_centroid</td>
+          <td>2.323</td>
+          <td>2.2905</td>
+          <td>-0.0325</td>
+          <td>0.2315</td>
+          <td>0.8796</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>spindle_load_mag1</td>
+          <td>56.3568</td>
+          <td>56.3594</td>
+          <td>+0.0025</td>
+          <td>0.0</td>
+          <td>0.9472</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_mag2</td>
+          <td>0.996</td>
+          <td>0.9877</td>
+          <td>-0.0083</td>
+          <td>0.2774</td>
+          <td>0.6813</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>spindle_load_mag3</td>
+          <td>0.1515</td>
+          <td>0.1534</td>
+          <td>+0.0019</td>
+          <td>0.3226</td>
+          <td>0.8796</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_mean</td>
+          <td>302.8668</td>
+          <td>302.8591</td>
+          <td>-0.0078</td>
+          <td>0.0</td>
+          <td>0.7874</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_std</td>
+          <td>1.8945</td>
+          <td>1.8671</td>
+          <td>-0.0275</td>
+          <td>0.089</td>
+          <td>0.8796</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_min</td>
+          <td>297.7869</td>
+          <td>297.9823</td>
+          <td>+0.1954</td>
+          <td>0.0176</td>
+          <td>0.9472</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_max</td>
+          <td>308.1809</td>
+          <td>308.0842</td>
+          <td>-0.0966</td>
+          <td>0.0183</td>
+          <td>0.7874</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_rms</td>
+          <td>302.8743</td>
+          <td>302.8662</td>
+          <td>-0.0080</td>
+          <td>0.0</td>
+          <td>0.7874</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>feed_rate_kurt</td>
+          <td>-0.0356</td>
+          <td>-0.0337</td>
+          <td>+0.0020</td>
+          <td>0.3949</td>
+          <td>0.5725</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>feed_rate_skew</td>
+          <td>0.035</td>
+          <td>0.0521</td>
+          <td>+0.0171</td>
+          <td>0.3367</td>
+          <td>0.2951</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>feed_rate_p2p</td>
+          <td>10.394</td>
+          <td>10.102</td>
+          <td>-0.2920</td>
+          <td>0.4993</td>
+          <td>0.7874</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>feed_rate_dom_freq</td>
+          <td>25.2188</td>
+          <td>29.55</td>
+          <td>+4.3313</td>
+          <td>0.2383</td>
+          <td>0.1721</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_centroid</td>
+          <td>0.9623</td>
+          <td>0.9515</td>
+          <td>-0.0108</td>
+          <td>0.1421</td>
+          <td>0.9472</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>feed_rate_mag1</td>
+          <td>302.8668</td>
+          <td>302.8591</td>
+          <td>-0.0078</td>
+          <td>0.0</td>
+          <td>0.7874</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>feed_rate_mag2</td>
+          <td>0.311</td>
+          <td>0.296</td>
+          <td>-0.0150</td>
+          <td>1.35</td>
+          <td>0.8796</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>feed_rate_mag3</td>
+          <td>0.2752</td>
+          <td>0.2734</td>
+          <td>-0.0018</td>
+          <td>0.5413</td>
+          <td>0.9472</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_mean</td>
+          <td>1.7364</td>
+          <td>2.6443</td>
+          <td>+0.9079</td>
+          <td>11.8133</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_std</td>
+          <td>0.0846</td>
+          <td>0.1131</td>
+          <td>+0.0285</td>
+          <td>8.0549</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_min</td>
+          <td>1.6258</td>
+          <td>2.4951</td>
+          <td>+0.8693</td>
+          <td>10.9653</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_max</td>
+          <td>2.0478</td>
+          <td>3.047</td>
+          <td>+0.9992</td>
+          <td>11.9719</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_rms</td>
+          <td>1.7385</td>
+          <td>2.6467</td>
+          <td>+0.9082</td>
+          <td>11.9339</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_kurt</td>
+          <td>0.8863</td>
+          <td>0.6983</td>
+          <td>-0.1880</td>
+          <td>0.388</td>
+          <td>0.3758</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_skew</td>
+          <td>0.9979</td>
+          <td>0.9494</td>
+          <td>-0.0485</td>
+          <td>0.9121</td>
+          <td>0.2274</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_p2p</td>
+          <td>0.422</td>
+          <td>0.552</td>
+          <td>+0.1299</td>
+          <td>2.6572</td>
+          <td>0.0098</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_dom_freq</td>
+          <td>26.8438</td>
+          <td>28.4375</td>
+          <td>+1.5938</td>
+          <td>0.266</td>
+          <td>0.8796</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_centroid</td>
+          <td>5.9653</td>
+          <td>5.2878</td>
+          <td>-0.6775</td>
+          <td>4.1778</td>
+          <td>0.0</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_mag1</td>
+          <td>1.7364</td>
+          <td>2.6443</td>
+          <td>+0.9079</td>
+          <td>11.8133</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_mag2</td>
+          <td>0.0135</td>
+          <td>0.0185</td>
+          <td>+0.0050</td>
+          <td>2.2821</td>
+          <td>0.0098</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>vibration_g_mag3</td>
+          <td>0.0122</td>
+          <td>0.0165</td>
+          <td>+0.0043</td>
+          <td>5.3023</td>
+          <td>0.004</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>acoustic_mv_mean</td>
+          <td>2.3497</td>
+          <td>2.3499</td>
+          <td>+0.0002</td>
+          <td>0.0</td>
+          <td>0.6813</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>acoustic_mv_std</td>
+          <td>0.115</td>
+          <td>0.1151</td>
+          <td>+0.0001</td>
+          <td>0.1429</td>
+          <td>0.6813</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>acoustic_mv_min</td>
+          <td>2.1986</td>
+          <td>2.1984</td>
+          <td>-0.0002</td>
+          <td>0.0</td>
+          <td>0.6813</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_max</td>
+          <td>2.7755</td>
+          <td>2.7686</td>
+          <td>-0.0068</td>
+          <td>0.3711</td>
+          <td>0.469</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>acoustic_mv_rms</td>
+          <td>2.3525</td>
+          <td>2.3527</td>
+          <td>+0.0002</td>
+          <td>0.0</td>
+          <td>0.7874</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_kurt</td>
+          <td>0.8064</td>
+          <td>0.7045</td>
+          <td>-0.1019</td>
+          <td>0.7925</td>
+          <td>0.7874</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_skew</td>
+          <td>0.9881</td>
+          <td>0.9543</td>
+          <td>-0.0339</td>
+          <td>0.5546</td>
+          <td>0.9472</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_p2p</td>
+          <td>0.5769</td>
+          <td>0.5703</td>
+          <td>-0.0066</td>
+          <td>1.2878</td>
+          <td>0.469</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_dom_freq</td>
+          <td>23.65</td>
+          <td>29.6125</td>
+          <td>+5.9625</td>
+          <td>0.3858</td>
+          <td>0.0671</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_centroid</td>
+          <td>5.8855</td>
+          <td>5.8176</td>
+          <td>-0.0679</td>
+          <td>0.3484</td>
+          <td>0.3758</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>acoustic_mv_mag1</td>
+          <td>2.3497</td>
+          <td>2.3499</td>
+          <td>+0.0002</td>
+          <td>0.0</td>
+          <td>0.6813</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_mag2</td>
+          <td>0.0184</td>
+          <td>0.019</td>
+          <td>+0.0006</td>
+          <td>0.3461</td>
+          <td>0.3758</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>acoustic_mv_mag3</td>
+          <td>0.0167</td>
+          <td>0.0166</td>
+          <td>-0.0001</td>
+          <td>1.3165</td>
+          <td>0.3758</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_mean</td>
+          <td>49.4876</td>
+          <td>57.4884</td>
+          <td>+8.0009</td>
+          <td>10.9653</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>temperature_std</td>
+          <td>0.4965</td>
+          <td>0.4961</td>
+          <td>-0.0004</td>
+          <td>0.0255</td>
+          <td>0.9472</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_min</td>
+          <td>48.1769</td>
+          <td>56.207</td>
+          <td>+8.0301</td>
+          <td>10.9109</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_max</td>
+          <td>50.8197</td>
+          <td>58.8135</td>
+          <td>+7.9937</td>
+          <td>11.5848</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_rms</td>
+          <td>49.4903</td>
+          <td>57.4909</td>
+          <td>+8.0005</td>
+          <td>10.9653</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_kurt</td>
+          <td>-0.1455</td>
+          <td>-0.1749</td>
+          <td>-0.0293</td>
+          <td>0.3952</td>
+          <td>0.9472</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>temperature_skew</td>
+          <td>0.0291</td>
+          <td>0.0129</td>
+          <td>-0.0162</td>
+          <td>0.1557</td>
+          <td>0.7874</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_p2p</td>
+          <td>2.6429</td>
+          <td>2.6065</td>
+          <td>-0.0364</td>
+          <td>0.7003</td>
+          <td>0.9847</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_dom_freq</td>
+          <td>8.3688</td>
+          <td>8.1625</td>
+          <td>-0.2063</td>
+          <td>0.3373</td>
+          <td>1.0</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_centroid</td>
+          <td>1.1232</td>
+          <td>0.9469</td>
+          <td>-0.1763</td>
+          <td>6.2178</td>
+          <td>0.0063</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_mag1</td>
+          <td>49.4876</td>
+          <td>57.4884</td>
+          <td>+8.0009</td>
+          <td>10.9653</td>
+          <td>0.0025</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>temperature_mag2</td>
+          <td>0.1713</td>
+          <td>0.176</td>
+          <td>+0.0047</td>
+          <td>0.0964</td>
+          <td>0.5725</td>
+          <td><strong>stable</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>temperature_mag3</td>
+          <td>0.0973</td>
+          <td>0.095</td>
+          <td>-0.0022</td>
+          <td>2.1222</td>
+          <td>0.469</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>rolling_vib_rms</td>
+          <td>1.6904</td>
+          <td>2.5176</td>
+          <td>+0.8272</td>
+          <td>6.7281</td>
+          <td>0.0009</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#FCEBEB">
+          <td>rolling_ae_rms</td>
+          <td>2.2936</td>
+          <td>2.2344</td>
+          <td>-0.0592</td>
+          <td>0.0803</td>
+          <td>0.0328</td>
+          <td><strong>DRIFT</strong></td>
+        </tr>
+        <tr style="background:#EAF3DE">
+          <td>rolling_load</td>
+          <td>55.6317</td>
+          <td>54.91</td>
+          <td>-0.7217</td>
+          <td>0.0803</td>
+          <td>0.5725</td>
+          <td><strong>stable</strong></td>
+        </tr>
+</table>
+
+<p style="font-size:12px; color:#999; margin-top:2rem;">
+  PSI threshold: 0.2 | KS significance level: 0.05 |
+  Retraining triggered when drift rate exceeds 30%
+</p>
+</body>
+</html>

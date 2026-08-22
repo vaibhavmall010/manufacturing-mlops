@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "class_distribution": {
+      "2": 5600,
+      "0": 5200,
+      "1": 5200
+    },
+    "n_rows": 16000,
+    "n_cuts": 80,
+    "col_means": {
+      "spindle_load": 56.357,
+      "feed_rate": 302.867,
+      "vibration_g": 1.736,
+      "acoustic_mv": 2.35,
+      "temperature": 49.488
+    }
+  },
+  "tag": "pipeline_run"
+}

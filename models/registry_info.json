@@ -1,0 +1,10 @@
+{
+  "registry_name": "CNCToolWearClassifier",
+  "version": 1,
+  "run_id": "cb86adabb3f44991ac0f7d8e4d40b9e7",
+  "model_name": "svm_rbf",
+  "cv_f1": 1.0,
+  "train_accuracy": 1.0,
+  "stage": "Production",
+  "mlflow_uri": "sqlite:///C:\\Users\\mallv\\Documents\\Git Projects\\manufacturing_mlops_project\\manufacturing_mlops\\models\\mlflow.db"
+}

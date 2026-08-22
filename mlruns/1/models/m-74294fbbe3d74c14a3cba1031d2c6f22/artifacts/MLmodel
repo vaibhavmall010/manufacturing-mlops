@@ -1,0 +1,23 @@
+artifact_path: /home/claude/manufacturing_mlops/mlruns/1/models/m-74294fbbe3d74c14a3cba1031d2c6f22/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.13.0
+model_id: m-74294fbbe3d74c14a3cba1031d2c6f22
+model_size_bytes: 239680
+model_uuid: m-74294fbbe3d74c14a3cba1031d2c6f22
+prompts: null
+run_id: 564b1a9c6f9044de9fa250b607fb67d0
+utc_time_created: '2026-06-04 09:22:08.931115'

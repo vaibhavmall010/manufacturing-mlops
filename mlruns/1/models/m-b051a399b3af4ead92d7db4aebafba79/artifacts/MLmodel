@@ -1,0 +1,30 @@
+artifact_path: file:C:/Users/mallv/Documents/Git Projects/manufacturing_mlops_project/manufacturing_mlops/mlruns/1/models/m-b051a399b3af4ead92d7db4aebafba79/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.7
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.0
+    skops_trusted_types:
+    - xgboost.core.Booster
+    - xgboost.sklearn.XGBClassifier
+    - sklearn.pipeline.Pipeline
+    - sklearn.preprocessing._data.StandardScaler
+    - sklearn.ensemble._forest.RandomForestClassifier
+    - sklearn.svm._classes.SVC
+    - numpy.ndarray
+mlflow_version: 3.15.1
+model_id: m-b051a399b3af4ead92d7db4aebafba79
+model_size_bytes: 280469
+model_uuid: m-b051a399b3af4ead92d7db4aebafba79
+prompts: null
+run_id: 98517d53ea424b5abd9e9c265432141a
+utc_time_created: '2026-08-22 16:01:42.864845'
