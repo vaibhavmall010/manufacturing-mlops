@@ -17,7 +17,7 @@ ML system applied to a real manufacturing problem.
 
 ---
 
-![Dashboard](assets/dashboard.png)
+![Dashboard](asset/dashboard_demo.png)
 
 
 ## Architecture
