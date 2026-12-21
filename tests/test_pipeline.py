@@ -223,3 +223,59 @@ class TestAPISchemas:
             SensorFeatures(features=[3.0, 4.0], cut_id="b"),
         ])
         assert len(batch.cuts) == 2
+
+
+# ── Feature versioning, hold-out split and quality gate ──────────────────────
+
+class TestVersioningAndGate:
+    def test_feature_hash_changes_with_values(self, feat_df):
+        from pipeline.features import feature_hash
+        changed = feat_df.copy()
+        col = [c for c in changed.columns if c != "wear_class"][0]
+        changed.iloc[0, changed.columns.get_loc(col)] += 1.0
+        assert feature_hash(feat_df) == feature_hash(feat_df.copy())
+        assert feature_hash(feat_df) != feature_hash(changed)
+
+    def test_feature_count_is_68(self, feat_df):
+        feature_cols = [c for c in feat_df.columns if c != "wear_class"]
+        assert len(feature_cols) == 68
+
+    def test_holdout_split_is_disjoint_and_stratified(self, feat_df):
+        from pipeline.features import split_holdout
+        train_df, hold_df = split_holdout(feat_df)
+        assert set(train_df.index).isdisjoint(hold_df.index)
+        assert len(train_df) + len(hold_df) == len(feat_df)
+        assert set(hold_df["wear_class"]) == set(feat_df["wear_class"])
+        # deterministic: same split every time
+        assert list(split_holdout(feat_df)[1].index) == list(hold_df.index)
+
+    @staticmethod
+    def _fake_run(cv_f1):
+        from types import SimpleNamespace
+        return SimpleNamespace(
+            info=SimpleNamespace(run_id="abcdef123456"),
+            data=SimpleNamespace(metrics={"cv_f1_macro": cv_f1},
+                                 tags={"mlflow.runName": "fake"}),
+        )
+
+    def test_quality_gate_rejects_low_f1(self):
+        from pipeline.evaluate import quality_gate, F1_GATE
+        assert quality_gate(self._fake_run(F1_GATE - 0.01)) is False
+        assert quality_gate(self._fake_run(F1_GATE)) is True
+
+    def test_failed_gate_does_not_register(self, monkeypatch):
+        import pipeline.evaluate as ev
+        registered = []
+        monkeypatch.setattr(ev, "setup_mlflow", lambda: None)
+        monkeypatch.setattr(ev, "get_best_run", lambda: self._fake_run(0.5))
+        monkeypatch.setattr(ev, "register_model", lambda *a, **k: registered.append(1) or "1")
+        assert ev.run() is None
+        assert registered == []
+
+    def test_staging_validation_fails_closed(self, feat_df, monkeypatch):
+        import pipeline.evaluate as ev
+
+        def broken_load(uri):
+            raise RuntimeError("registry unavailable")
+        monkeypatch.setattr(ev.mlflow.sklearn, "load_model", broken_load)
+        assert ev.validate_staging("abcdef123456", feat_df) is False
