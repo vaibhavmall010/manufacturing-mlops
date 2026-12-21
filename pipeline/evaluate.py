@@ -13,9 +13,8 @@ import logging
 import mlflow
 import mlflow.sklearn
 import pandas as pd
-import numpy as np
 from mlflow.tracking import MlflowClient
-from sklearn.metrics import f1_score, classification_report
+from sklearn.metrics import f1_score
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -103,7 +102,7 @@ def register_model(run, feat_df: pd.DataFrame = None) -> str:
     if feat_df is not None:
         staging_passed = validate_staging(run_id, feat_df)
         if not staging_passed:
-            log.warning(f"Stage 4 | Staging validation failed — model stays in Staging, not promoted")
+            log.warning("Stage 4 | Staging validation failed — model stays in Staging, not promoted")
             return version
 
     # Transition to Production

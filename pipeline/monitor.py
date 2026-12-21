@@ -14,7 +14,6 @@ If drift exceeds threshold, sets retraining flag.
 """
 
 import os
-import sys
 import json
 import logging
 import warnings
@@ -111,9 +110,6 @@ def compute_feature_drift(ref_df: pd.DataFrame, cur_df: pd.DataFrame,
 
 def generate_html_report(drift_df: pd.DataFrame, summary: dict, tag: str) -> str:
     os.makedirs(DRIFT_DIR, exist_ok=True)
-
-    drifted = drift_df[drift_df["drift_flag"]]
-    stable  = drift_df[~drift_df["drift_flag"]]
 
     def row_color(flag):
         return "#FCEBEB" if flag else "#EAF3DE"

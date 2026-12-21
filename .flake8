@@ -1,0 +1,6 @@
+[flake8]
+max-line-length = 110
+exclude = __pycache__,.git
+# E221/E241/E251: the code aligns '=' and ':' in columns on purpose.
+# E126/E127/E261: continuation-line and inline-comment spacing (style only).
+extend-ignore = E501,W503,E402,E221,E241,E251,E126,E127,E261
