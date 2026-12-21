@@ -130,8 +130,10 @@ Rejects bad batches before they enter training. Saves validated batches with
 timestamped filenames and JSON validation reports for audit.
 
 ### Stage 2 — Feature Engineering and Feature Store
-Extracts 67 features per cut across 5 sensor channels: 8 time-domain statistics,
-5 frequency-domain characteristics, and 3 cross-operation rolling features.
+Extracts 68 features per cut: 8 time-domain statistics and 5 frequency-domain
+characteristics for each of 5 sensor channels (65), plus 3 cross-operation
+rolling features. The feature version hash covers column names and values.
+A fixed, stratified 20% of cuts is held out from training for Stage 4.
 Saves versioned parquet files with feature manifests — so every training run
 knows the exact feature version it was trained on.
 
@@ -144,8 +146,9 @@ GridSearchCV finds the best hyperparameters for each model type.
 ### Stage 4 — Model Registry Promotion
 Selects the run with the best CV F1-macro. Checks it against a configurable
 quality gate (default F1 >= 0.80). Registers it in the MLflow Model Registry,
-stages it as Staging, validates it on a held-out sample, then promotes to
-Production. Previous Production versions are archived automatically.
+stages it as Staging, validates it on the held-out cuts that training never
+saw (logged as `holdout_f1_macro`), then promotes to Production. If the
+gate or the hold-out check fails, or validation cannot run, nothing is promoted. Previous Production versions are archived automatically.
 
 ### Stage 5 — FastAPI Prediction Service
 Loads the Production model from the MLflow Registry at startup.

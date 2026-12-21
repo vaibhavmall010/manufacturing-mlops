@@ -91,9 +91,39 @@ def build_features(raw_df: pd.DataFrame) -> pd.DataFrame:
 # ── Feature store ─────────────────────────────────────────────────────────────
 
 def feature_hash(feat_df: pd.DataFrame) -> str:
-    """Deterministic hash of feature matrix for versioning."""
-    cols_str = ",".join(sorted(feat_df.columns.tolist()))
-    return hashlib.md5(cols_str.encode()).hexdigest()[:8]
+    """
+    Deterministic hash of the feature matrix for versioning.
+
+    Covers column names AND values, so two feature sets with the same columns
+    but different data get different versions.
+    """
+    ordered = feat_df[sorted(feat_df.columns)]
+    h = hashlib.sha256()
+    h.update(",".join(ordered.columns).encode())
+    h.update(pd.util.hash_pandas_object(ordered, index=True).values.tobytes())
+    return h.hexdigest()[:8]
+
+
+HOLDOUT_FRAC = 0.20
+HOLDOUT_SEED = 42
+
+
+def split_holdout(feat_df: pd.DataFrame, frac: float = HOLDOUT_FRAC,
+                  seed: int = HOLDOUT_SEED) -> tuple:
+    """
+    Fixed, stratified train / hold-out split of the feature matrix.
+
+    Training (including GridSearchCV) only sees the train part; the hold-out
+    part is used once, to validate the registered model in Staging before
+    promotion. The same seed gives the same split in every stage.
+    Returns (train_df, holdout_df).
+    """
+    from sklearn.model_selection import train_test_split
+    train_idx, hold_idx = train_test_split(
+        feat_df.index, test_size=frac, random_state=seed,
+        stratify=feat_df["wear_class"],
+    )
+    return feat_df.loc[sorted(train_idx)], feat_df.loc[sorted(hold_idx)]
 
 
 def save_features(feat_df: pd.DataFrame, tag: str = None) -> str:

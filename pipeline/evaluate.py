@@ -133,25 +133,31 @@ def register_model(run, feat_df: pd.DataFrame = None) -> str:
 
 
 def validate_staging(run_id: str, feat_df: pd.DataFrame) -> bool:
-    """Load model from Staging and validate on a small held-out sample."""
+    """
+    Load the model from Staging and validate it on the hold-out split, which
+    training and hyperparameter search never saw.
+
+    Fails closed: if validation cannot run, the model is not promoted.
+    """
+    from pipeline.features import split_holdout
     try:
         model_uri = f"models:/{REGISTRY_NAME}/Staging"
         model = mlflow.sklearn.load_model(model_uri)
 
-        feature_cols = [c for c in feat_df.columns if c != "wear_class"]
-        X = feat_df[feature_cols].values.astype(float)
-        y = feat_df["wear_class"].values.astype(int)
+        _, holdout_df = split_holdout(feat_df)
+        feature_cols = [c for c in holdout_df.columns if c != "wear_class"]
+        X = holdout_df[feature_cols].values.astype(float)
+        y = holdout_df["wear_class"].values.astype(int)
 
-        # Sample 20% for staging validation
-        idx    = np.random.default_rng(0).choice(len(X), size=max(10, len(X) // 5), replace=False)
-        y_pred = model.predict(X[idx])
-        f1     = f1_score(y[idx], y_pred, average="macro")
+        y_pred = model.predict(X)
+        f1     = f1_score(y, y_pred, average="macro")
 
-        log.info(f"Stage 4 | Staging validation F1: {f1:.4f}")
+        log.info(f"Stage 4 | Hold-out validation F1: {f1:.4f} on {len(y)} unseen cuts")
+        MlflowClient(tracking_uri=MLFLOW_URI).log_metric(run_id, "holdout_f1_macro", f1)
         return f1 >= F1_GATE * 0.90   # allow 10% degradation vs CV score
     except Exception as e:
-        log.warning(f"Stage 4 | Staging validation error: {e}")
-        return True   # don't block on validation errors
+        log.error(f"Stage 4 | Staging validation could not run ({e}); not promoting")
+        return False
 
 
 def load_production_model():

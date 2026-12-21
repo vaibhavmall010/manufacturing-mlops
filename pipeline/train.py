@@ -213,6 +213,8 @@ def train_model(config: dict, X: np.ndarray, y: np.ndarray,
                                     "sklearn.pipeline.Pipeline",
                                     "sklearn.preprocessing._data.StandardScaler",
                                     "sklearn.ensemble._forest.RandomForestClassifier",
+                                    "sklearn.tree._classes.DecisionTreeClassifier",
+                                    "sklearn.tree._tree.Tree",
                                     "sklearn.svm._classes.SVC",
                                     "numpy.ndarray",
                                 ],
@@ -242,9 +244,14 @@ def run(feat_df: pd.DataFrame = None, feature_version: str = "latest") -> list:
         feat_df, manifest = load_latest_features()
         feature_version = manifest["version"]
 
-    feature_cols = [c for c in feat_df.columns if c != "wear_class"]
-    X = feat_df[feature_cols].values.astype(float)
-    y = feat_df["wear_class"].values.astype(int)
+    # Keep the hold-out set away from training and hyperparameter search
+    from pipeline.features import split_holdout
+    train_df, holdout_df = split_holdout(feat_df)
+    log.info(f"Stage 3 | {len(train_df)} cuts for training, {len(holdout_df)} held out for Stage 4")
+
+    feature_cols = [c for c in train_df.columns if c != "wear_class"]
+    X = train_df[feature_cols].values.astype(float)
+    y = train_df["wear_class"].values.astype(int)
 
     log.info(f"Stage 3 | Training {len(get_model_configs())} models on {X.shape[0]} x {X.shape[1]} feature matrix")
 
