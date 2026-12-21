@@ -13,12 +13,9 @@ import os
 import sys
 import json
 import subprocess
-import logging
-import numpy as np
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
-import plotly.express as px
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
@@ -94,7 +91,7 @@ def load_mlflow_runs():
                 "start_time":   pd.to_datetime(r.info.start_time, unit="ms").strftime("%Y-%m-%d %H:%M"),
             })
         return pd.DataFrame(rows)
-    except Exception as e:
+    except Exception:
         return pd.DataFrame()
 
 
@@ -132,8 +129,8 @@ def render_sidebar():
 
     st.sidebar.markdown("---")
     st.sidebar.markdown("### Quick links")
-    st.sidebar.markdown(f"[MLflow UI](http://localhost:5000)")
-    st.sidebar.markdown(f"[Prediction API](http://localhost:8000/docs)")
+    st.sidebar.markdown("[MLflow UI](http://localhost:5000)")
+    st.sidebar.markdown("[Prediction API](http://localhost:8000/docs)")
 
 
 # ── KPI cards ─────────────────────────────────────────────────────────────────
@@ -266,7 +263,7 @@ def render_drift(drift):
                 "steps": [
                     {"range": [0, 10],  "color": "#EAF3DE"},
                     {"range": [10, 30], "color": "#FAEEDA"},
-                    {"range": [30, 100],"color": "#FCEBEB"},
+                    {"range": [30, 100], "color": "#FCEBEB"},
                 ],
                 "threshold": {
                     "line": {"color": "#E24B4A", "width": 3},
